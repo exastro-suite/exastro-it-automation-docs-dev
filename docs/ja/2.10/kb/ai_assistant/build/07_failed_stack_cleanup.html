@@ -210,7 +210,7 @@
 <section id="id3">
 <h2>前提<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>CloudFormation のスタックを、ITA の、4つのスタックで使い回す Playbook から作る（「CloudFormation で AWS を作る手順」を参照）</p></li>
+<li><p>CloudFormation のスタックを、ITA の、4つのスタックで使い回す Playbook から作る（「CloudFormation による AWS 構築（plan と apply）」を参照）</p></li>
 </ul>
 </section>
 <section id="id4">
@@ -233,7 +233,7 @@
 </ol>
 </li>
 <li><ol class="loweralpha simple" start="4">
-<li><p>消すときの手順。アプリ層のスタックの削除は 約3分。S3 のバケットは、空にしてから消す。ALB は止められないので、スタックごと消す。RDS は止められる（7日で自動的に起動するので、止め直す）。RDS は、スタックを消したときにスナップショットが残る設定（DeletionPolicy を Snapshot）にした。スタックを消しても、スナップショットが残るので、保存の料金がかかり、データも残る（全体を消すときの扱いは「料金を抑える」を参照）</p></li>
+<li><p>消すときの手順。アプリ層のスタックの削除は 約3分。S3 のバケットは、空にしてから消す。ALB は止められないので、スタックごと消す。RDS は止められる（7日で自動的に起動するので、止め直す）。RDS は、スタックを消したときにスナップショットが残る設定（DeletionPolicy を Snapshot）にした。スタックを消しても、スナップショットが残るので、保存の料金がかかり、データも残る（全体を消すときの扱いは「料金の抑制」を参照）</p></li>
 </ol>
 </li>
 </ul>
@@ -245,9 +245,9 @@
 <section id="id5">
 <h2>気をつけること<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>失敗の原因が見えないとき（no_log のタスクなど）は、エラーの種類に応じて、スタックイベントか CloudTrail のイベント履歴を見ます（「AWS に渡す値の注意」を参照）。今回の、ネットワーク基盤の1回目の apply の拒否は、CloudTrail で原因が分かりました。</p></li>
+<li><p>失敗の原因が見えないとき（no_log のタスクなど）は、エラーの種類に応じて、スタックイベントか CloudTrail のイベント履歴を見ます（「AWS に渡す値の注意点」を参照）。今回の、ネットワーク基盤の1回目の apply の拒否は、CloudTrail で原因が分かりました。</p></li>
 <li><p>RDS は、7日たつと、自動で起動します。止めたあとも、止め直しを忘れないようにします（運用編を参照）。</p></li>
-<li><p>ALB は止められません。料金を抑えるために、アプリ層をスタックごと消して、必要なときに作り直します（「料金を抑える」を参照）。</p></li>
+<li><p>ALB は止められません。料金を抑えるために、アプリ層をスタックごと消して、必要なときに作り直します（「料金の抑制」を参照）。</p></li>
 </ul>
 </section>
 </section>
