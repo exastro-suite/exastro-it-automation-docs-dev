@@ -233,25 +233,19 @@
 <tbody>
 <tr class="row-even"><td><p>RDS の止め直し</p></td>
 <td><p>毎時5分</p></td>
-<td><p>稼働中フラグが off のとき、RDS
-を止める。on のときは、何もしない</p></td>
+<td><p>稼働中フラグが off のとき、RDS を止める。on のときは、何もしない</p></td>
 </tr>
 <tr class="row-odd"><td><p>AWS 側の点検</p></td>
 <td><p>毎時15分</p></td>
-<td><p>稼働中フラグが on
-のときだけ、点検（AWS
-とオンプレミス）を流す</p></td>
+<td><p>稼働中フラグが on のときだけ、点検（AWS とオンプレミス）を流す</p></td>
 </tr>
 <tr class="row-even"><td><p>期限の点検</p></td>
 <td><p>毎日 09:30</p></td>
-<td><p>稼
-働中フラグに関係なく、期限を点検する</p></td>
+<td><p>稼働中フラグに関係なく、期限を点検する</p></td>
 </tr>
 <tr class="row-odd"><td><p>フラグを下げる</p></td>
 <td><p>平日 20:35</p></td>
-<td><p>稼働中フラグが on で、EC2
-が止まっていたら、フラグを off
-にする</p></td>
+<td><p>稼働中フラグが on で、EC2 が止まっていたら、フラグを off にする</p></td>
 </tr>
 </tbody>
 </table>

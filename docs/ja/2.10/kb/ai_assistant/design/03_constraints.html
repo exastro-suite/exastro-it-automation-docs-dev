@@ -215,204 +215,63 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>通信の向き</p></td>
-<td><p>拠点間の連携
-通信は、オンプレミス
-発の一方向のみ。AWS
-からオ
-ンプレミスへの接続は
-受けない。利用者から
-ALB
-へのアクセ
-スなど、システム内の
-通信は、別に設計する</p></td>
+<td><p>拠点間の連携通信は、オンプレミス発の一方向のみ。AWS からオンプレミスへの接続は受けない。利用者から ALB へのアクセスなど、システム内の通信は、別に設計する</p></td>
 <td><p>ver1 から</p></td>
 </tr>
 <tr class="row-odd"><td><p>使える構築の手段</p></td>
-<td><p>Ansible Legacy
-モ
-ードのみ。Terraform
-は選べない</p></td>
+<td><p>Ansible Legacy モードのみ。Terraform は選べない</p></td>
 <td><p>ver2</p></td>
 </tr>
-<tr class="row-even"><td><p>AWS
-の中にエ
-ージェントを置けるか</p></td>
-<td><p>置け
-ない。オンプレミスの
-ITA
-の
-外部公開が必要になる</p></td>
+<tr class="row-even"><td><p>AWS の中にエージェントを置けるか</p></td>
+<td><p>置けない。オンプレミスの ITA の外部公開が必要になる</p></td>
 <td><p>ver3</p></td>
 </tr>
-<tr class="row-odd"><td><p>既存の AWS
-環境の構成</p></td>
-<td><p>NAT Gateway
-なし。Internet
-Gateway で VM
-にパブリック IP
-を付ける</p></td>
+<tr class="row-odd"><td><p>既存の AWS 環境の構成</p></td>
+<td><p>NAT Gateway なし。Internet Gateway で VM にパブリック IP を付ける</p></td>
 <td><p>ver6</p></td>
 </tr>
-<tr class="row-even"><td><p>使え
-るキーと、キーの規則</p></td>
-<td><p>環境側が用意した共用
-IAM
-ユーザーのキー1組
-。キーは180日で作り
-直す。期限の前に環境
-担当チームへ依頼する</p></td>
+<tr class="row-even"><td><p>使えるキーと、キーの規則</p></td>
+<td><p>環境側が用意した共用 IAM ユーザーのキー1組。キーは180日で作り直す。期限の前に環境担当チームへ依頼する</p></td>
 <td><p>ver8</p></td>
 </tr>
 <tr class="row-odd"><td><p>公開しない決まり</p></td>
-<td><p>本設計のテンプレ
-ートで固定する：RDS
-用 Security Group
-のインバウンドに
-0.0.0.0/0 と ::/0
-を
-記述しない（許可元は
-Security Group
-の参照だけ）。S3
-のブロックパブ
-リックアクセス。RDS
-のパブリックア
-クセス無効。環境担当
-チームのリソースは、
-点検で確かめる：ALB
-用・Web/AP
-用・Lambda 用
-Security Group
-のインバ
-ウンドに、0.0.0.0/0
-と
-SSH（22番）の
-許可がないこと、VPC
-フローログ</p></td>
+<td><p>本設計のテンプレートで固定する：RDS 用 Security Group のインバウンドに 0.0.0.0/0 と ::/0 を記述しない（許可元は Security Group の参照だけ）。S3 のブロックパブリックアクセス。RDS のパブリックアクセス無効。環境担当チームのリソースは、点検で確かめる：ALB 用・Web/AP 用・Lambda 用 Security Group のインバウンドに、0.0.0.0/0 と SSH（22番）の許可がないこと、VPC フローログ</p></td>
 <td><p>ver8、構築</p></td>
 </tr>
 <tr class="row-even"><td><p>自動停止の決まり</p></td>
-<td><p>EC2 と RDS に
-Schedule
-タグを付け、平日
-20:30
-に停止
-する設計にした（ver8
-の案）。構築で、RDS
-は環境担当チームの
-自動停止の対象外で、
-止まらないと分かった
-。最終の方式は次のと
-おり。EC2：Schedule
-タグにより、平日
-20:30
-に停止する（構
-築でも止まった）。R
-DS：環境担当チームの
-自動停止の対象外。稼
-働中フラグが下がった
-あと、自動運用が1時
-間ごとに確かめて止め
-る。RDS：停止後7日で
-自動起動した場合も、
-同じ自動運用で止める</p></td>
-<td><p>ver8
-（案）、構築（最終）</p></td>
+<td><p>EC2 と RDS に Schedule タグを付け、平日 20:30 に停止する設計にした（ver8 の案）。構築で、RDS は環境担当チームの自動停止の対象外で、止まらないと分かった。最終の方式は次のとおり。</p>
+<p>EC2：Schedule タグにより、平日 20:30 に停止する（構築でも止まった）。</p>
+<p>RDS：環境担当チームの自動停止の対象外。稼働中フラグが下がったあと、自動運用が1時間ごとに確かめて止める。</p>
+<p>RDS：停止後7日で自動起動した場合も、同じ自動運用で止める</p>
+</td>
+<td><p>ver8（案）、構築（最終）</p></td>
 </tr>
 <tr class="row-odd"><td><p>SSH の認証方式</p></td>
-<td><p>root
-のパスワード
-認証を当面続ける（鍵
-認証への移行は後回し
-）。鍵認証への移行は
-ver1
-から書かれ、ver5
-では、鍵認
-証へ移行するか、移行
-対象を全機器とするか
-04
-に限るかを、検討
-項目にしていた。ver6
-で
-、当面続けると決めた</p></td>
+<td><p>root のパスワード認証を当面続ける（鍵認証への移行は後回し）。鍵認証への移行は ver1 から書かれ、ver5 では、鍵認証へ移行するか、移行対象を全機器とするか 04 に限るかを、検討項目にしていた。ver6 で、当面続けると決めた</p></td>
 <td><p>ver6</p></td>
 </tr>
-<tr class="row-even"><td><p>専用の VPC
-を用意してもらえるか</p></td>
-<td><p>設計の終
-わり（ver10）に、環
-境担当チームが専用の
-VPC
-を
-用意してくれると分か
-った。構築の開始時に
-は、本システム専用の
-VPC
-が用意さ
-れていた。本設計では
-VPC 自体を作らない</p></td>
+<tr class="row-even"><td><p>専用の VPC を用意してもらえるか</p></td>
+<td><p>設計の終わり（ver10）に、環境担当チームが専用の VPC を用意してくれると分かった。構築の開始時には、本システム専用の VPC が用意されていた。本設計では VPC 自体を作らない</p></td>
 <td><p>ver10</p></td>
 </tr>
-<tr class="row-odd"><td><p>外への通
-信にプロキシが必要か</p></td>
-<td><p>すべてプロキシ経
-由。エージェントには
-systemd の設定で渡す</p></td>
+<tr class="row-odd"><td><p>外への通信にプロキシが必要か</p></td>
+<td><p>すべてプロキシ経由。エージェントには systemd の設定で渡す</p></td>
 <td><p>ver10</p></td>
 </tr>
-<tr class="row-even"><td><p>専用ワー
-クスペースを作れるか</p></td>
-<td><p>作れる。
-既存の環境と、資産・
-実行エンジンを分ける</p></td>
+<tr class="row-even"><td><p>専用ワークスペースを作れるか</p></td>
+<td><p>作れる。既存の環境と、資産・実行エンジンを分ける</p></td>
 <td><p>ver10</p></td>
 </tr>
-<tr class="row-odd"><td><p>ネットワークは、誰
-が用意して誰が作るか</p></td>
-<td><p>環境担当
-チームが用意：VPC、
-サブネット、Internet
-Gatew
-ay、ルートテーブル、
-フローログ、Security
-Group（ALB
-用、Web/AP
-用、Lambda
-用）。自分たちの
-CloudFormation
-で作る：S3 の VPC
-エンドポイント、RDS
-用の Security Group</p></td>
+<tr class="row-odd"><td><p>ネットワークは、誰が用意して誰が作るか</p></td>
+<td><p>環境担当チームが用意：VPC、サブネット、Internet Gateway、ルートテーブル、フローログ、Security Group（ALB 用、Web/AP 用、Lambda 用）。自分たちの CloudFormation で作る：S3 の VPC エンドポイント、RDS 用の Security Group</p></td>
 <td><p>構築の初め</p></td>
 </tr>
-<tr class="row-even"><td><p>IAM
-は、誰
-が管理して誰が作るか</p></td>
-<td><p>環境担
-当チームが管理：共用
-IAM
-ユーザー。自分たちの
-CloudFormation
-で作る：Lambda と
-EC2 の IAM
-ロール（権限
-の上限（Permissions
-boundary）を付ける）</p></td>
+<tr class="row-even"><td><p>IAM は、誰が管理して誰が作るか</p></td>
+<td><p>環境担当チームが管理：共用 IAM ユーザー。自分たちの CloudFormation で作る：Lambda と EC2 の IAM ロール（権限の上限（Permissions boundary）を付ける）</p></td>
 <td><p>構築の初め</p></td>
 </tr>
-<tr class="row-odd"><td><p>IAM
-ロールの作成と
-、ロールの受け渡し（
-iam:PassRole）の権限</p></td>
-<td><p>共用ユー
-ザーの権限は、東京の
-CloudFormation と
-EC2
-だけだった。権限を
-追加してもらい、IAM
-ロールの作成は、権限
-の上限（Permissions
-boundary）を
-つけた形で許可された</p></td>
+<tr class="row-odd"><td><p>IAM ロールの作成と、ロールの受け渡し（iam:PassRole）の権限</p></td>
+<td><p>共用ユーザーの権限は、東京の CloudFormation と EC2 だけだった。権限を追加してもらい、IAM ロールの作成は、権限の上限（Permissions boundary）をつけた形で許可された</p></td>
 <td><p>構築の初め</p></td>
 </tr>
 </tbody>

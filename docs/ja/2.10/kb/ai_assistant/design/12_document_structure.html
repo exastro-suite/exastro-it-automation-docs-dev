@@ -211,49 +211,41 @@
 <tr class="row-odd"><th class="head"><p>ver10 の章</p></th>
 <th class="head"><p>ver1 の節数</p></th>
 <th class="head"><p>ver10 の節数</p></th>
-<th class="head"><p>主な追加
-（見出しから）</p></th>
+<th class="head"><p>主な追加（見出しから）</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>1.
-システム概要</p></td>
+<tr class="row-even"><td><ol class="arabic simple">
+<li><p>システム概要</p></li>
+</ol>
+</td>
 <td><p>3</p></td>
 <td><p>3</p></td>
 <td><p>変わらず</p></td>
 </tr>
-<tr class="row-odd"><td><p>2.
-ネ
-ットワーク設計</p></td>
+<tr class="row-odd"><td><ol class="arabic simple" start="2">
+<li><p>ネットワーク設計</p></li>
+</ol>
+</td>
 <td><p>3</p></td>
 <td><p>5</p></td>
-<td><p>Security Group
-設計、セキュリ
-ティ上の留意点</p></td>
+<td><p>Security Group 設計、セキュリティ上の留意点</p></td>
 </tr>
-<tr class="row-even"><td><p>3.
-オンプレミス側
-機器構成</p></td>
+<tr class="row-even"><td><ol class="arabic simple" start="3">
+<li><p>オンプレミス側 機器構成</p></li>
+</ol>
+</td>
 <td><p>3</p></td>
 <td><p>6</p></td>
-<td><p>フ
-ァイル転送手段
-、可用性と回復
-性、接続方式、
-機器のスペック</p></td>
+<td><p>ファイル転送手段、可用性と回復性、接続方式、機器のスペック</p></td>
 </tr>
-<tr class="row-odd"><td><p>4. AWS側
-リソース構成</p></td>
+<tr class="row-odd"><td><ol class="arabic simple" start="4">
+<li><p>AWS側 リソース構成</p></li>
+</ol>
+</td>
 <td><p>1</p></td>
 <td><p>8</p></td>
-<td><p>リ
-ソース一覧、冗
-長化の範囲、RD
-S、Lambda、SSM
-Run
-Comm
-and、タグ、ALB
-の証明書</p></td>
+<td><p>リソース一覧、冗長化の範囲、RDS、Lambda、SSM Run Command、タグ、ALB の証明書</p></td>
 </tr>
 <tr class="row-even"><td><ol class="arabic simple" start="5">
 <li><p>データ設計</p></li>
@@ -261,11 +253,7 @@ and、タグ、ALB
 </td>
 <td><p>4</p></td>
 <td><p>16</p></td>
-<td><p>テー
-ブルごとの定義
-、主キーと識別
-子、冪等性、ス
-テータスの定義</p></td>
+<td><p>テーブルごとの定義、主キーと識別子、冪等性、ステータスの定義</p></td>
 </tr>
 <tr class="row-odd"><td><ol class="arabic simple" start="6">
 <li><p>連携設計</p></li>
@@ -273,14 +261,7 @@ and、タグ、ALB
 </td>
 <td><p>5</p></td>
 <td><p>11</p></td>
-<td><p>処
-理結果通知、S3
-のキー設計、突
-合検証、仮引当
-のライフサイク
-ル、キャンセル
-の処理、Lambda
-関数</p></td>
+<td><p>処理結果通知、S3 のキー設計、突合検証、仮引当のライフサイクル、キャンセルの処理、Lambda 関数</p></td>
 </tr>
 <tr class="row-even"><td><ol class="arabic simple" start="7">
 <li><p>分析設計</p></li>
@@ -288,11 +269,7 @@ and、タグ、ALB
 </td>
 <td><p>3</p></td>
 <td><p>8</p></td>
-<td><p>売れ行き、機会
-損失、在庫効率
-、注文処理状況
-、連携品質、経
-営判断への活用</p></td>
+<td><p>売れ行き、機会損失、在庫効率、注文処理状況、連携品質、経営判断への活用</p></td>
 </tr>
 <tr class="row-odd"><td><ol class="arabic simple" start="8">
 <li><p>監視設計</p></li>
@@ -300,90 +277,47 @@ and、タグ、ALB
 </td>
 <td><p>3</p></td>
 <td><p>6</p></td>
-<td><p>連携の
-監視項目、AWS
-側の監視、管
-理基盤の監視、
-監視結果の集約</p></td>
+<td><p>連携の監視項目、AWS 側の監視、管理基盤の監視、監視結果の集約</p></td>
 </tr>
-<tr class="row-even"><td><p>9.
-An
-sible／Exastro
-ITA設計</p></td>
+<tr class="row-even"><td><ol class="arabic simple" start="9">
+<li><p>Ansible／Exastro ITA設計</p></li>
+</ol>
+</td>
 <td><p>6</p></td>
 <td><p>12</p></td>
-<td><p>実行環境、AWS
-操
-作の実装方針、
-CloudFormation
-運用方
-針（Terraform
-運用方針から
-変更）、デプロ
-イ方式、資産の
-構成方針、試験
-用データの投入</p></td>
+<td><p>実行環境、AWS 操作の実装方針、CloudFormation 運用方針（Terraform 運用方針から変更）、デプロイ方式、資産の構成方針、試験用データの投入</p></td>
 </tr>
-<tr class="row-odd"><td><p>10.
-可用
-性・非機能要件</p></td>
-<td><p>—（ver2
-で新設）</p></td>
+<tr class="row-odd"><td><ol class="arabic simple" start="10">
+<li><p>可用性・非機能要件</p></li>
+</ol>
+</td>
+<td><p>—（ver2 で新設）</p></td>
 <td><p>10</p></td>
-<td><p>ver2
-で「可
-用性設計」とし
-て新設し、ver7
-で名
-前を変更。稼働
-率目標、RPO、R
-TO、バックアッ
-プ、性能要件、
-データ保持期間
-など</p></td>
+<td><p>ver2 で「可用性設計」として新設し、ver7 で名前を変更。稼働率目標、RPO、RTO、バックアップ、性能要件、データ保持期間 など</p></td>
 </tr>
-<tr class="row-even"><td><p>11.
-運用設計（ver1
-では10章）</p></td>
+<tr class="row-even"><td><ol class="arabic simple" start="11">
+<li><p>運用設計（ver1 では10章）</p></li>
+</ol>
+</td>
 <td><p>4</p></td>
 <td><p>8</p></td>
-<td><p>バッチ処理
-の実行方式、稼
-働の開始と終了
-、作業着手時の
-状態確認、障害
-対応のシナリオ</p></td>
+<td><p>バッチ処理の実行方式、稼働の開始と終了、作業着手時の状態確認、障害対応のシナリオ</p></td>
 </tr>
-<tr class="row-odd"><td><p>12.
-未
-確定事項（ver1
-では11章）</p></td>
-<td><p>0
-（見出しのみ）</p></td>
+<tr class="row-odd"><td><ol class="arabic simple" start="12">
+<li><p>未確定事項（ver1 では11章）</p></li>
+</ol>
+</td>
+<td><p>0（見出しのみ）</p></td>
 <td><p>7</p></td>
-<td><p>実施が必要な
-作業、確認済み
-の事項、事実確
-認が必要な事項
-、実装時に確認
-する事項、範囲
-外、将来の課題</p></td>
+<td><p>実施が必要な作業、確認済みの事項、事実確認が必要な事項、実装時に確認する事項、範囲外、将来の課題</p></td>
 </tr>
-<tr class="row-even"><td><p>13.
-留意事項（ver1
-では12章）</p></td>
+<tr class="row-even"><td><ol class="arabic simple" start="13">
+<li><p>留意事項（ver1 では12章）</p></li>
+</ol>
+</td>
 <td><p>2</p></td>
 <td><p>10</p></td>
-<td><p>業務設計
-、オーバーセル
-対策、Ansible
-実行エージ
-ェント、ワーク
-スペース分離、
-CloudFormation
-実装、AWS
-操作、手動作
-業、構築の順序</p></td>
+<td><p>業務設計、オーバーセル対策、Ansible 実行エージェント、ワークスペース分離、CloudFormation 実装、AWS 操作、手動作業、構築の順序</p></td>
 </tr>
 <tr class="row-odd"><td><p>合計</p></td>
 <td><p>約37</p></td>

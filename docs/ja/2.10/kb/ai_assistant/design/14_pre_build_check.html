@@ -219,149 +219,29 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Lambda の
-zip（PyMySQL
-同梱）を ITA
-の外で作り、パラ
-メータシートのファイ
-ル項目に置く（ver9）</p></td>
-<td><p>人の作業が
-残る。「人の作業を残
-さない」ために、.py
-だけを置き、ITA の
-Playbook
-が実行環境の中で zip
-を作って S3
-に
-置く形にした。更新は
-スタックの更新（S3O
-bjectVersion）で行う</p></td>
-<td><p>自動化
-したい工程に、手作業
-を前提にしている設計</p></td>
+<tr class="row-even"><td><p>Lambda の zip（PyMySQL 同梱）を ITA の外で作り、パラメータシートのファイル項目に置く（ver9）</p></td>
+<td><p>人の作業が残る。「人の作業を残さない」ために、.py だけを置き、ITA の Playbook が実行環境の中で zip を作って S3 に置く形にした。更新はスタックの更新（S3ObjectVersion）で行う</p></td>
+<td><p>自動化したい工程に、手作業を前提にしている設計</p></td>
 </tr>
-<tr class="row-odd"><td><p>自己署名証明書を、04
-のホスト OS
-で作る（delegate_to
-を使う。ver10）</p></td>
-<td><p>ITA
-が渡すの
-は作業対象のホストの
-接続情報だけと理解し
-ており、delegate_to
-で 04
-に接続できる
-かは確かめなかった。
-実行環境のコンテナに
-openssl
-があったので、
-コンテナの中で作って
-ACM に入れた</p></td>
-<td><p>実行環境で何
-ができるかを確かめる
-前に、作業を実行する
-場所を決めている設計</p></td>
+<tr class="row-odd"><td><p>自己署名証明書を、04 のホスト OS で作る（delegate_to を使う。ver10）</p></td>
+<td><p>ITA が渡すのは作業対象のホストの接続情報だけと理解しており、delegate_to で 04 に接続できるかは確かめなかった。実行環境のコンテナに openssl があったので、コンテナの中で作って ACM に入れた</p></td>
+<td><p>実行環境で何ができるかを確かめる前に、作業を実行する場所を決めている設計</p></td>
 </tr>
-<tr class="row-even"><td><p>AWS の操作は
-amazon.aws
-のモジュー
-ルを優先する（ver5）</p></td>
-<td><p>実行環境は Python
-3.9
-固定（ansible-core
-2.15）で、使えるのは
-amazon.aws 9.5.2 /
-community.aws 9.3.0
-まで。SSM Run
-Com
-mand、CloudFormation
-のドリ
-フト検知、CloudWatch
-のメトリクスはモジ
-ュールがなく、boto3
-のスクリプトで補った</p></td>
-<td><p>モジュ
-ールの版と実行環境の
-対応を確かめずに、使
-えると決めている設計</p></td>
+<tr class="row-even"><td><p>AWS の操作は amazon.aws のモジュールを優先する（ver5）</p></td>
+<td><p>実行環境は Python 3.9 固定（ansible-core 2.15）で、使えるのは amazon.aws 9.5.2 / community.aws 9.3.0 まで。SSM Run Command、CloudFormation のドリフト検知、CloudWatch のメトリクスはモジュールがなく、boto3 のスクリプトで補った</p></td>
+<td><p>モジュールの版と実行環境の対応を確かめずに、使えると決めている設計</p></td>
 </tr>
-<tr class="row-odd"><td><p>RDS は MySQL 8.0
-系（ver5〜）</p></td>
-<td><p>Amazon RDS for MySQL
-8.0 の標準サポートは
-2026/7/31
-に
-終了済みで、移行先を
-8.4.11 にした。8.4
-の認証方式（c
-aching_sha2_password
-）への対応確認も要る</p></td>
-<td><p>サポート期限を確か
-めずに、データベース
-の版を決めている設計</p></td>
+<tr class="row-odd"><td><p>RDS は MySQL 8.0 系（ver5〜）</p></td>
+<td><p>Amazon RDS for MySQL 8.0 の標準サポートは 2026/7/31 に終了済みで、移行先を 8.4.11 にした。8.4 の認証方式（caching_sha2_password）への対応確認も要る</p></td>
+<td><p>サポート期限を確かめずに、データベースの版を決めている設計</p></td>
 </tr>
-<tr class="row-even"><td><p>共用 IAM
-ユー
-ザーのキー1組で、AWS
-の構築に必要
-な操作をする（ver8）</p></td>
-<td><p>環境側の資料と違
-い、どのグループにも
-入っておらず、東京の
-CloudFormation と
-EC2
-だけが
-使えた。S3・RDS・ロ
-ードバランサー・IAM
-などの権限を
-追加してもらい、IAM
-はロール
-に上限（Permissions
-bounda
-ry）を付ける形にした</p></td>
-<td><p>必要な
-権限を、実物で確かめ
-る前に決めている設計</p></td>
+<tr class="row-even"><td><p>共用 IAM ユーザーのキー1組で、AWS の構築に必要な操作をする（ver8）</p></td>
+<td><p>環境側の資料と違い、どのグループにも入っておらず、東京の CloudFormation と EC2 だけが使えた。S3・RDS・ロードバランサー・IAM などの権限を追加してもらい、IAM はロールに上限（Permissions boundary）を付ける形にした</p></td>
+<td><p>必要な権限を、実物で確かめる前に決めている設計</p></td>
 </tr>
-<tr class="row-odd"><td><p>EC2 と RDS に
-Schedule
-タグを付けて、平日
-20:30
-に
-自動停止する（ver8）</p></td>
-<td><p>EC2
-は止まったが、RDS は
-Schedule
-タグを付
-けても止まらなかった
-。最終の方式は次のと
-おり。EC2：Schedule
-タグにより、平日
-20:30
-に停止する。RDS：環
-境担当チームの自動停
-止の対象外。稼働中フ
-ラグが下がったあと、
-自動運用が1時間ごと
-に確かめて止める。RD
-S：停止後7日で自動起
-動した場合も、同じ自
-動運用で止める。あわ
-せて、稼働の終わりに
-、アプリ層のスタック
-を毎回削除する。RDS
-が停止後7日で自動
-起動することは、ver8
-の設計書に書か
-れていたが、Schedule
-タグの対象に
-含まれるかは、ver10
-で
-も未確認のままだった</p></td>
-<td><p>停止の
-仕組みが、対象のリソ
-ースで動くかを確かめ
-ずに、決めている設計</p></td>
+<tr class="row-odd"><td><p>EC2 と RDS に Schedule タグを付けて、平日 20:30 に自動停止する（ver8）</p></td>
+<td><p>EC2 は止まったが、RDS は Schedule タグを付けても止まらなかった。最終の方式は次のとおり。EC2：Schedule タグにより、平日 20:30 に停止する。RDS：環境担当チームの自動停止の対象外。稼働中フラグが下がったあと、自動運用が1時間ごとに確かめて止める。RDS：停止後7日で自動起動した場合も、同じ自動運用で止める。あわせて、稼働の終わりに、アプリ層のスタックを毎回削除する。RDS が停止後7日で自動起動することは、ver8 の設計書に書かれていたが、Schedule タグの対象に含まれるかは、ver10 でも未確認のままだった</p></td>
+<td><p>停止の仕組みが、対象のリソースで動くかを確かめずに、決めている設計</p></td>
 </tr>
 </tbody>
 </table>
