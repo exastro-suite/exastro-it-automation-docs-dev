@@ -277,6 +277,9 @@
 <li><p>トークン取得APIは、認証なしで利用できます。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/{organization_id}/platform/settings/common/{config_key}</span></code> は、取得する設定によって利用できるロールが異なります。表には、ユーザーの一括登録・エクスポート関連の設定の場合を示しています。監査ログ関連の設定は、オーガナイゼーション管理者のみ利用できます。</p></li>
 </ul>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -1374,11 +1377,308 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/settings/common</span></code></p></td>
+<td><p>Returns the current system config value</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/settings/common</span></code></p></td>
+<td><p>Create creates an system config value</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/settings/common/{config_key}</span></code></p></td>
+<td><p>Returns the system config key value</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/settings/common/{config_key}</span></code></p></td>
+<td><p>Update an system config value settings</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/settings/common/{config_key}</span></code></p></td>
+<td><p>delete an system config value settings</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/limits</span></code></p></td>
+<td><p>Returns the current limits value</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/limits</span></code></p></td>
+<td><p>Returns the current limits value</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/plan_items</span></code></p></td>
+<td><p>Create a plan items</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/plan_items/{limit_id}</span></code></p></td>
+<td><p>Returns of plan item</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/plan_items/{limit_id}</span></code></p></td>
+<td><p>Update a plan item</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/plan_items/{limit_id}</span></code></p></td>
+<td><p>Delete a plan item</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/roles</span></code></p></td>
+<td><p>Get all roles for the workspace</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/users</span></code></p></td>
+<td><p>Get all users for the workspace</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/users/{user_id}/workspaces</span></code></p></td>
+<td><p>workspaces list of user posible</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/platform/maintenance-mode-setting</span></code></p></td>
+<td><p>メンテナンスモードの設定を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/settings/notifications</span></code></p></td>
+<td><p>List returns list of settings notifications</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/settings/notifications/{destination_id}</span></code></p></td>
+<td><p>Returns of settings destination</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/notifications</span></code></p></td>
+<td><p>Returns a list of message notifications</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/{organization_id}/platform/workspaces/{workspace_id}/notifications</span></code></p></td>
+<td><p>Register for message notifications</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="exastro-it-automation-admin-api">
 <h3><span class="section-number">6.3.2. </span>Exastro IT Automation Admin API<a class="headerlink" href="#exastro-it-automation-admin-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -1608,6 +1908,34 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1615,6 +1943,9 @@
 <h3><span class="section-number">6.3.3. </span>Exastro IT Automation Organization API<a class="headerlink" href="#exastro-it-automation-organization-api" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">ロール・メニュー紐付管理（<a class="reference internal" href="../../../manuals/it_automation_base/management_console.html#role-menu-link"><span class="std std-ref">ロール・メニュー紐付管理</span></a>）の設定によって、メニューごとに実行できる操作が変わります。紐付がない場合は実行できません。権限は、閲覧のみ、メンテナンス可、メンテナンス可＋削除可の3種類があります。</div>
+</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
 </div>
 <table class="docutils align-default">
 <colgroup>
@@ -3077,11 +3408,42 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="exastro-ita-oase-receiver-api">
 <h3><span class="section-number">6.3.4. </span>Exastro ITA OASE Receiver API<a class="headerlink" href="#exastro-ita-oase-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -3143,11 +3505,42 @@
 <td><p>○</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="exastro-ita-ansible-execution-receiver-api">
 <h3><span class="section-number">6.3.5. </span>Exastro ITA Ansible Execution Receiver API<a class="headerlink" href="#exastro-ita-ansible-execution-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -3264,6 +3657,34 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
 </tr>
 </tbody>
 </table>

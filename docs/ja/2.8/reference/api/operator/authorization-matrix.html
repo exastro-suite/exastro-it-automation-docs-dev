@@ -986,6 +986,9 @@
 <div class="line-block">
 <div class="line">ロール・メニュー紐付管理（<a class="reference internal" href="../../../manuals/it_automation_base/management_console.html#role-menu-link"><span class="std std-ref">ロール・メニュー紐付管理</span></a>）の設定によって、メニューごとに実行できる操作が変わります。紐付がない場合は実行できません。権限は、閲覧のみ、メンテナンス可、メンテナンス可＋削除可の3種類があります。</div>
 </div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -2447,11 +2450,42 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="exastro-ita-oase-receiver-api">
 <h3><span class="section-number">6.3.3. </span>Exastro ITA OASE Receiver API<a class="headerlink" href="#exastro-ita-oase-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -2513,11 +2547,42 @@
 <td><p>○</p></td>
 <td><p>✕</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="exastro-ita-ansible-execution-receiver-api">
 <h3><span class="section-number">6.3.4. </span>Exastro ITA Ansible Execution Receiver API<a class="headerlink" href="#exastro-ita-ansible-execution-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 5.3%" />
@@ -2634,6 +2699,34 @@
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
 </tr>
 </tbody>
 </table>
