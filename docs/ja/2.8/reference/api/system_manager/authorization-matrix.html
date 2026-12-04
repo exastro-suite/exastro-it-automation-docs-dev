@@ -573,6 +573,7 @@
 <section id="exastro-it-automation-admin-api">
 <h3><span class="section-number">4.3.2. </span>Exastro IT Automation Admin API<a class="headerlink" href="#exastro-it-automation-admin-api" title="Link to this heading">¶</a></h3>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/api/organizations/...</span></code> と <code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/</span></code> のAPIは、Exastro Platformが内部で呼び出すため、どのロールからも利用できません。</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
 </div>
 <table class="docutils align-default">
@@ -611,7 +612,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/organizations/{organization_id}/ita/</span></code></p></td>
 <td><p>Organization情報を取得する</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -625,7 +626,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/organizations/{organization_id}/ita/</span></code></p></td>
 <td><p>Organizationを作成する</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -639,7 +640,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/organizations/{organization_id}/ita/</span></code></p></td>
 <td><p>Organizationへドライバを追加・削除する</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -653,7 +654,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/organizations/{organization_id}/ita/</span></code></p></td>
 <td><p>Organizationを削除する</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -766,11 +767,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/</span></code></p></td>
 <td><p>Workspaceを作成する</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -780,11 +781,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/</span></code></p></td>
 <td><p>Workspaceを削除する</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
@@ -794,11 +795,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/notifications/destinations/{column}/</span></code></p></td>
 <td><p>指定のメニューのカラムで利用している通知先を取得する</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
-<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
 <td><p>✕</p></td>
