@@ -169,7 +169,7 @@
 <li><a class="reference internal" href="#">設計変更の案の比較</a><ul>
 <li><a class="reference internal" href="#id2">概要</a></li>
 <li><a class="reference internal" href="#id3">手順</a></li>
-<li><a class="reference internal" href="#id4">気をつけること</a></li>
+<li><a class="reference internal" href="#id5">気をつけること</a></li>
 </ul>
 </li>
 </ul>
@@ -225,14 +225,14 @@
 <tr class="row-even"><td><p>例1（ver3）</p></td>
 <td><p>AWS の中にエージェントを置く案</p></td>
 <td><p>「ITA が破られても AWS の鍵が漏れない」こと。04 が破られると AWS の権限を奪われる可能性</p></td>
-<td><p>（ver3 の時点）IAM 権限を用途別に分け（監視用は読み取り専用、構築用と分離する）、キーのローテーション、CloudTrail。のちに ver5 でキーを用途別の3組にしたが、ver8 で共用 IAM ユーザーのキー1組になり、用途別の分割はできなくなった（例3を参照）</p></td>
+<td><p>（ver3 の時点）IAM 権限を用途別に分け（監視用は読み取り専用、構築用と分離する）、キーのローテーション、CloudTrail。のちに ver5 でキーを用途別の3組にしたが、ver8 で共用 IAM ユーザーのキー1組になり、用途別の分割はできなくなった（<a class="reference internal" href="#id4">例3</a>を参照）</p></td>
 </tr>
 <tr class="row-odd"><td><p>例2（ver6）</p></td>
 <td><p>強力なネットワーク構成</p></td>
 <td><p>Secrets Manager など外部サービスの利用。RDS のパスワードを Lambda の環境変数として保持する（カスタマー管理の KMS キーは指定しない。Lambda の設定を参照できる権限を持つ利用者は、値を見られる）</p></td>
 <td><p>対策（ver6）：RDS のパブリックアクセスを無効にし、Security Group で接続元を Web/AP と Lambda に限定する。Lambda は VPC に入れる。残るリスク：環境変数のパスワード保持は、受け入れた。のちに足した対策（ver10 以降）：DB のユーザーを管理用と業務用に分け、通信は TLS を必須にした</p></td>
 </tr>
-<tr class="row-even"><td><p>例3（ver8）</p></td>
+<tr class="row-even"><td><p><span class="target" id="id4">例3</span>（ver8）</p></td>
 <td><p>用途ごとの鍵の分割</p></td>
 <td><p>共用 IAM ユーザーの認証情報を、用途別に分けること。共用ユーザー自体の権限を絞ること。共用ユーザーを操作した個人の特定</p></td>
 <td><p>キーは180日ごとに作り直す。作業者の追跡は ITA の実行履歴で行う（CloudTrail には共用ユーザーによる操作が記録されるが、個人までは特定できない）。公開しない決まりをテンプレートに固定する。構築では、IAM ロールに権限の上限（Permissions boundary）を付けた（共用ユーザーの権限を用途別に分けるものではない）</p></td>
@@ -246,8 +246,8 @@
 </table>
 <p>例2では、RDS を外に出さないことを優先しました。実データがなくても、侵入と金銭被害の経路になるためです。</p>
 </section>
-<section id="id4">
-<h2>気をつけること<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h2>気をつけること<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>「どう抑えたか」も、表に書かせます。危うさを書いたうえで、抑える方法を決めて、受け入れます。対策と、残るリスクは、分けて書かせます。</p></li>
 <li><p>この進め方は、構築でも使えました。共用 IAM ユーザーの権限が足りないと分かったときも、権限を追加してもらい、IAM ロールに上限（Permissions boundary）をつけた形に変更しました。</p></li>

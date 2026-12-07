@@ -137,7 +137,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#id5">用語集</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id6">設計編・構築編・運用編の内容</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id7">前提</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id8">気をつけること</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ai-assistant-introduction-index-notes">気をつけること</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../design/index.html">設計編</a></li>
@@ -170,7 +170,7 @@
 <li><a class="reference internal" href="#id5">用語集</a></li>
 <li><a class="reference internal" href="#id6">設計編・構築編・運用編の内容</a></li>
 <li><a class="reference internal" href="#id7">前提</a></li>
-<li><a class="reference internal" href="#id8">気をつけること</a></li>
+<li><a class="reference internal" href="#ai-assistant-introduction-index-notes">気をつけること</a></li>
 </ul>
 </li>
 </ul>
@@ -205,9 +205,9 @@
 このナレッジには、次の特徴があります。</p>
 <ul class="simple">
 <li><p>実際に作ったシステムの記録です。版、数字は、残っている記録にあるものを載せています。</p></li>
-<li><p>各セクションは、「やり方」と「気をつけること」で書いています。</p></li>
+<li><p>各セクションは、「やり方」と「<a class="reference internal" href="#ai-assistant-introduction-index-notes"><span class="std std-ref">気をつけること</span></a>」で書いています。</p></li>
 <li><p>人と AIアシスタント機能の分担を示しています。設計書やコードは、AIアシスタント機能が案を作り、書き込みます。人は、指示し、提案を確認して判断します。環境固有の制約の確認と、機密の値の入力も、人が行います。</p></li>
-<li><p>うまくいかなかったことも書いています。「気をつけること」に、起きたことと、やることを載せています。</p></li>
+<li><p>うまくいかなかったことも書いています。「<a class="reference internal" href="#ai-assistant-introduction-index-notes"><span class="std std-ref">気をつけること</span></a>」に、起きたことと、やることを載せています。</p></li>
 <li><p>読み手は、ITA の AIアシスタント機能で、設計・構築・運用したい人です。</p></li>
 </ul>
 </section>
@@ -221,7 +221,7 @@
 <li><p>使える機器：オンプレミス環境の機器</p></li>
 <li><p>環境の制約：拠点間の通信の向きなど</p></li>
 </ul>
-<p>この5点に対して、AIアシスタント機能が質問し、設計書を作る人が答える、というやりとりを重ねて、最初の設計書（ver1）を作りました（詳しくは設計編の「最初の設計書の作成依頼」を参照）。</p>
+<p>この5点に対して、AIアシスタント機能が質問し、設計書を作る人が答える、というやりとりを重ねて、最初の設計書（ver1）を作りました（詳しくは設計編の「<a class="reference internal" href="../design/05_first_draft.html"><span class="doc">最初の設計書の作成依頼</span></a>」を参照）。</p>
 </section>
 <section id="id4">
 <h2>題材システムの構成<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
@@ -290,10 +290,10 @@
 <li><p>AWS のリージョン：東京</p></li>
 </ul>
 </section>
-<section id="id8">
-<h2>気をつけること<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="ai-assistant-introduction-index-notes">
+<span id="id8"></span><h2>気をつけること<a class="headerlink" href="#ai-assistant-introduction-index-notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>この事例は、特定の環境（共用の IAM ユーザー、プロキシ経由の通信、環境担当チームが用意した VPC など）での記録です。読む人の環境では、制約が異なります。設計の前に、自分の環境で確かめてください（設計編の「設計の前に環境担当へ確認すること」を参照）。</p></li>
+<li><p>この事例は、特定の環境（共用の IAM ユーザー、プロキシ経由の通信、環境担当チームが用意した VPC など）での記録です。読む人の環境では、制約が異なります。設計の前に、自分の環境で確かめてください（設計編の「<a class="reference internal" href="../design/03_constraints.html"><span class="doc">設計の前に環境担当へ確認すること</span></a>」を参照）。</p></li>
 <li><p>AIアシスタント機能が作った設計書やコードは、登録や実行の前に、人が内容を確認してから採用します。</p></li>
 </ul>
 </section>

@@ -211,8 +211,8 @@
 <section id="id2">
 <h2>前提<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>4つのスタックで使い回す Playbook（スタック操作）と、スタックごとの違い（使うテンプレート、作成を打ち切る時間、削除保護）を渡す小さな Playbook、パラメータシートが、ITA に登録してある（作り方は「Playbook とパラメータシートの小さい単位での作成と試行」を参照）</p></li>
-<li><p>共用 IAM ユーザーに、必要な権限が付いている（「AWS の権限が足りないときの対処」を参照）</p></li>
+<li><p>4つのスタックで使い回す Playbook（スタック操作）と、スタックごとの違い（使うテンプレート、作成を打ち切る時間、削除保護）を渡す小さな Playbook、パラメータシートが、ITA に登録してある（作り方は「<a class="reference internal" href="21_small_iteration.html"><span class="doc">Playbook とパラメータシートの小さい単位での作成と試行</span></a>」を参照）</p></li>
+<li><p>共用 IAM ユーザーに、必要な権限が付いている（「<a class="reference internal" href="05_aws_permissions.html"><span class="doc">AWS の権限が足りないときの対処</span></a>」を参照）</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -223,9 +223,9 @@
 <li><p>（AIアシスタント機能）実行のたびに、新しいオペレーションを作る。同じ値の行は、前の行を写し、備考に写した元を書く</p></li>
 <li><p>（AIアシスタント機能）シートの「動かし方」を plan にして、実行する。新規作成なら、作られるリソースの一覧が出る。既存のスタックの更新なら、変更セットを作って、中身（操作、論理 ID、種類、作り直しの有無）を表示してから、変更セットを消す</p></li>
 <li><p>plan の結果を確かめる。作り直し（Replacement）が含まれていないか、リソースの数が想定どおりかを見る</p></li>
-<li><p>（AIアシスタント機能）料金がかかる構築は、料金の目安を示す（目安の扱いは「料金を抑える工夫」を参照）</p></li>
+<li><p>（AIアシスタント機能）料金がかかる構築は、料金の目安を示す（目安の扱いは「<a class="reference internal" href="19_cost_saving.html"><span class="doc">料金を抑える工夫</span></a>」を参照）</p></li>
 <li><p>料金の目安を確かめて、apply に進むかを判断する</p></li>
-<li><p>（AIアシスタント機能）動かし方を apply にして、実行する。apply のあとに判定をして、全項目が合格でなければ、失敗で止める。既存のスタックの更新では、apply の直前に別の変更セットを作って確かめ、作り直しを含むなら止める。通ったら、モジュールで更新する（「既存のスタックを更新するときの確認」を参照）</p></li>
+<li><p>（AIアシスタント機能）動かし方を apply にして、実行する。apply のあとに判定をして、全項目が合格でなければ、失敗で止める。既存のスタックの更新では、apply の直前に別の変更セットを作って確かめ、作り直しを含むなら止める。通ったら、モジュールで更新する（「<a class="reference internal" href="08_change_set.html"><span class="doc">既存のスタックを更新するときの確認</span></a>」を参照）</p></li>
 <li><p>（AIアシスタント機能）結果を確かめて、伝える。作成の時間の目安は、データストア 約15分、アプリ層 約4分、受信処理 約4分。アプリ層の削除は 約3分</p></li>
 </ol>
 <p>今回は、スタックを、次の順に作りました。</p>
@@ -253,9 +253,9 @@
 <section id="id4">
 <h2>気をつけること<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>変更のないテンプレートで plan すると、変更セットは「変更なし」で失敗になります。理由の文言が「変更なし」のときだけ、plan を成功とみなします（「既存のスタックを更新するときの確認」を参照）。</p></li>
+<li><p>変更のないテンプレートで plan すると、変更セットは「変更なし」で失敗になります。理由の文言が「変更なし」のときだけ、plan を成功とみなします（「<a class="reference internal" href="08_change_set.html"><span class="doc">既存のスタックを更新するときの確認</span></a>」を参照）。</p></li>
 <li><p>apply は、料金のかからない準備を済ませてから、まとめて行います。確認は、読むだけの作業と plan は1回で済ませ、apply、既存の資産の直し、判断が要るときは、1つずつ行います。</p></li>
-<li><p>plan は、何度か失敗することがあります。原因を直して、同じ操作を繰り返します。今回の DB 接続設定の plan は、3回目で最後まで通りました（「秘密の値の保護」「Playbook とパラメータシートの小さい単位での作成と試行」を参照）。</p></li>
+<li><p>plan は、何度か失敗することがあります。原因を直して、同じ操作を繰り返します。今回の DB 接続設定の plan は、3回目で最後まで通りました（「<a class="reference internal" href="20_secret_protection.html"><span class="doc">秘密の値の保護</span></a>」「<a class="reference internal" href="21_small_iteration.html"><span class="doc">Playbook とパラメータシートの小さい単位での作成と試行</span></a>」を参照）。</p></li>
 </ul>
 </section>
 </section>
