@@ -216,25 +216,25 @@
 <section id="id4">
 <h2>手順<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>次の順に進みます。（AIアシスタント機能）と書いた手順は AIアシスタント機能が行い、札のない手順は人が行います。</p>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p>作成に失敗したときの動きと、消すときの手順の案を作るよう、指示する</p></li>
 <li><p>（AIアシスタント機能）次の a〜d の案を作る</p>
-<ul class="simple">
-<li><ol class="loweralpha simple">
-<li><p>作成に失敗したときの動き（on_create_failure）。DO_NOTHING、ROLLBACK、DELETE から選ぶ。disable_rollback とは、一緒に使えない。今回は、DELETE（作成に失敗したら消す）にした</p></li>
-</ol>
+<ul>
+<li><div class="line-block">
+<div class="line">a. 作成に失敗したときの動き（on_create_failure）。DO_NOTHING、ROLLBACK、DELETE から選ぶ。disable_rollback とは、一緒に使えない。今回は、DELETE（作成に失敗したら消す）にした</div>
+</div>
 </li>
-<li><ol class="loweralpha simple" start="2">
-<li><p>作成を打ち切る時間を、スタックごとに（create_timeout。単位は分）。今回は、データストアが40分、アプリ層と受信処理が20分</p></li>
-</ol>
+<li><div class="line-block">
+<div class="line">b. 作成を打ち切る時間を、スタックごとに（create_timeout。単位は分）。今回は、データストアが40分、アプリ層と受信処理が20分</div>
+</div>
 </li>
-<li><ol class="loweralpha simple" start="3">
-<li><p>削除保護。作成に成功してから付ける。アプリ層は、毎回消す前提なので、削除保護を付けない</p></li>
-</ol>
+<li><div class="line-block">
+<div class="line">c. 削除保護。作成に成功してから付ける。アプリ層は、毎回消す前提なので、削除保護を付けない</div>
+</div>
 </li>
-<li><ol class="loweralpha simple" start="4">
-<li><p>消すときの手順。アプリ層のスタックの削除は 約3分。S3 のバケットは、空にしてから消す。ALB は止められないので、スタックごと消す。RDS は止められる（7日で自動的に起動するので、止め直す）。RDS は、スタックを消したときにスナップショットが残る設定（DeletionPolicy を Snapshot）にした。スタックを消しても、スナップショットが残るので、保存の料金がかかり、データも残る（全体を消すときの扱いは「<a class="reference internal" href="19_cost_saving.html"><span class="doc">料金を抑える工夫</span></a>」を参照）</p></li>
-</ol>
+<li><div class="line-block">
+<div class="line">d. 消すときの手順。アプリ層のスタックの削除は 約3分。S3 のバケットは、空にしてから消す。ALB は止められないので、スタックごと消す。RDS は止められる（7日で自動的に起動するので、止め直す）。RDS は、スタックを消したときにスナップショットが残る設定（DeletionPolicy を Snapshot）にした。スタックを消しても、スナップショットが残るので、保存の料金がかかり、データも残る（全体を消すときの扱いは「<a class="reference internal" href="19_cost_saving.html"><span class="doc">料金を抑える工夫</span></a>」を参照）</div>
+</div>
 </li>
 </ul>
 </li>

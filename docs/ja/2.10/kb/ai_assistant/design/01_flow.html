@@ -207,7 +207,7 @@
 </section>
 <section id="id3">
 <h2>前提<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<ul class="simple">
+<ul>
 <li><p>ITA バージョン：2.8.0</p></li>
 <li><p>Platform バージョン：1.12.0</p></li>
 <li><p>インストール環境：docker-compose 版</p></li>
@@ -215,8 +215,14 @@
 <li><p>実行方式：Ansible Legacy ＋ CloudFormation（AWS の構築）</p></li>
 <li><p>環境の制約（設計の初めに分かっていたもの）：</p>
 <ul>
-<li><p>拠点間の連携通信は、オンプレミス発の一方向のみ。AWS からオンプレミスへの接続は受けられない（利用者から ALB へのアクセスなど、システム内の通信は、別に設計する）</p></li>
-<li><p>AIアシスタント機能（本構築で使用した版）が対応している実行方式は、Ansible Legacy モードのみ。Terraform は選べない（依頼者のコメントで分かった）</p></li>
+<li><div class="line-block">
+<div class="line">拠点間の連携通信は、オンプレミス発の一方向のみ。AWS からオンプレミスへの接続は受けられない（利用者から ALB へのアクセスなど、システム内の通信は、別に設計する）</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">AIアシスタント機能（本構築で使用した版）が対応している実行方式は、Ansible Legacy モードのみ。Terraform は選べない（依頼者のコメントで分かった）</div>
+</div>
+</li>
 </ul>
 </li>
 <li><p>要件：冗長化は必須としないが、回復性はある程度確保する</p></li>

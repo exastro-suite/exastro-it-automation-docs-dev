@@ -216,13 +216,22 @@
 <section id="id3">
 <h2>手順<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>次の順に進みます。（AIアシスタント機能）と書いた手順は AIアシスタント機能が行い、札のない手順は人が行います。</p>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p>RDS にスキーマを作るよう指示し、テーブル定義書を渡す</p></li>
 <li><p>（AIアシスタント機能）SQL を作る。決め方は次のとおり</p>
-<ul class="simple">
-<li><p>テーブルは10個。共通の設定は、InnoDB、utf8mb4、照合順序は utf8mb4_ja_0900_as_cs。照合順序は、先に「使えるか」を確かめ、なければ止める</p></li>
-<li><p>既定値は、定義書にあるものだけにする。作成日時などに、現在時刻の既定値は付けない（試験用データで、過去の日付を入れるため）。CHECK 制約は付けない。ON DELETE と ON UPDATE は指定しない</p></li>
-<li><p>外部キーは、AWS で作るデータの食い違いを、DB で止めたいところに付ける。商品コードには、付けない（取扱終了の商品が、コピーから消えることがあるため）。異常を記録するテーブルにも、付けない（異常そのものを記録するため）</p></li>
+<ul>
+<li><div class="line-block">
+<div class="line">テーブルは10個。共通の設定は、InnoDB、utf8mb4、照合順序は utf8mb4_ja_0900_as_cs。照合順序は、先に「使えるか」を確かめ、なければ止める</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">既定値は、定義書にあるものだけにする。作成日時などに、現在時刻の既定値は付けない（試験用データで、過去の日付を入れるため）。CHECK 制約は付けない。ON DELETE と ON UPDATE は指定しない</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">外部キーは、AWS で作るデータの食い違いを、DB で止めたいところに付ける。商品コードには、付けない（取扱終了の商品が、コピーから消えることがあるため）。異常を記録するテーブルにも、付けない（異常そのものを記録するため）</div>
+</div>
+</li>
 </ul>
 </li>
 <li><p>案を確かめて、決める</p></li>

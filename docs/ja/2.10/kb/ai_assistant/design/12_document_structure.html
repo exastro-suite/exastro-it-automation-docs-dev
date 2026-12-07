@@ -215,106 +215,67 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><ol class="arabic simple">
-<li><p>システム概要</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>1. システム概要</p></td>
 <td><p>3</p></td>
 <td><p>3</p></td>
 <td><p>変わらず</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="2">
-<li><p>ネットワーク設計</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>2. ネットワーク設計</p></td>
 <td><p>3</p></td>
 <td><p>5</p></td>
 <td><p>Security Group 設計、セキュリティ上の留意点</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="3">
-<li><p>オンプレミス側 機器構成</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>3. オンプレミス側 機器構成</p></td>
 <td><p>3</p></td>
 <td><p>6</p></td>
 <td><p>ファイル転送手段、可用性と回復性、接続方式、機器のスペック</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="4">
-<li><p>AWS側 リソース構成</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>4. AWS側 リソース構成</p></td>
 <td><p>1</p></td>
 <td><p>8</p></td>
 <td><p>リソース一覧、冗長化の範囲、RDS、Lambda、SSM Run Command、タグ、ALB の証明書</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="5">
-<li><p>データ設計</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>5. データ設計</p></td>
 <td><p>4</p></td>
 <td><p>16</p></td>
 <td><p>テーブルごとの定義、主キーと識別子、冪等性、ステータスの定義</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="6">
-<li><p>連携設計</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>6. 連携設計</p></td>
 <td><p>5</p></td>
 <td><p>11</p></td>
 <td><p>処理結果通知、S3 のキー設計、突合検証、仮引当のライフサイクル、キャンセルの処理、Lambda 関数</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="7">
-<li><p>分析設計</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>7. 分析設計</p></td>
 <td><p>3</p></td>
 <td><p>8</p></td>
 <td><p>売れ行き、機会損失、在庫効率、注文処理状況、連携品質、経営判断への活用</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="8">
-<li><p>監視設計</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>8. 監視設計</p></td>
 <td><p>3</p></td>
 <td><p>6</p></td>
 <td><p>連携の監視項目、AWS 側の監視、管理基盤の監視、監視結果の集約</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="9">
-<li><p>Ansible／Exastro ITA設計</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>9. Ansible／Exastro ITA設計</p></td>
 <td><p>6</p></td>
 <td><p>12</p></td>
 <td><p>実行環境、AWS 操作の実装方針、CloudFormation 運用方針（Terraform 運用方針から変更）、デプロイ方式、資産の構成方針、試験用データの投入</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="10">
-<li><p>可用性・非機能要件</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>10. 可用性・非機能要件</p></td>
 <td><p>—（ver2 で新設）</p></td>
 <td><p>10</p></td>
 <td><p>ver2 で「可用性設計」として新設し、ver7 で名前を変更。稼働率目標、RPO、RTO、バックアップ、性能要件、データ保持期間 など</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="11">
-<li><p>運用設計（ver1 では10章）</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>11. 運用設計（ver1 では10章）</p></td>
 <td><p>4</p></td>
 <td><p>8</p></td>
 <td><p>バッチ処理の実行方式、稼働の開始と終了、作業着手時の状態確認、障害対応のシナリオ</p></td>
 </tr>
-<tr class="row-odd"><td><ol class="arabic simple" start="12">
-<li><p>未確定事項（ver1 では11章）</p></li>
-</ol>
-</td>
+<tr class="row-odd"><td><p>12. 未確定事項（ver1 では11章）</p></td>
 <td><p>0（見出しのみ）</p></td>
 <td><p>7</p></td>
 <td><p>実施が必要な作業、確認済みの事項、事実確認が必要な事項、実装時に確認する事項、範囲外、将来の課題</p></td>
 </tr>
-<tr class="row-even"><td><ol class="arabic simple" start="13">
-<li><p>留意事項（ver1 では12章）</p></li>
-</ol>
-</td>
+<tr class="row-even"><td><p>13. 留意事項（ver1 では12章）</p></td>
 <td><p>2</p></td>
 <td><p>10</p></td>
 <td><p>業務設計、オーバーセル対策、Ansible 実行エージェント、ワークスペース分離、CloudFormation 実装、AWS 操作、手動作業、構築の順序</p></td>
